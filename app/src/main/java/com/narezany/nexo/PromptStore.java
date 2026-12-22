@@ -23,12 +23,16 @@ public final class PromptStore {
         }
     }
 
+    private static JSONArray snapshot() {
+        try { return new JSONArray(items.toString()); } catch (Exception e) { return new JSONArray(); }
+    }
+
     private static void persist() {
         try { Storage.writeText(file, items.toString(2)); } catch (Exception e) { LogBus.w("Prompts", "não consegui salvar: " + Fmt.humanError(e)); }
     }
 
     public static JSONArray list() {
-        synchronized (LOCK) { return new JSONArray(items.toString()); }
+        synchronized (LOCK) { return snapshot(); }
     }
 
     public static JSONArray save(String name, String text) {
@@ -54,7 +58,7 @@ public final class PromptStore {
                 } catch (Exception ignored) { }
             }
             persist();
-            return new JSONArray(items.toString());
+            return snapshot();
         }
     }
 
@@ -65,7 +69,7 @@ public final class PromptStore {
                 if (o != null && name.equals(o.optString("name"))) { items.remove(i); break; }
             }
             persist();
-            return new JSONArray(items.toString());
+            return snapshot();
         }
     }
 
@@ -87,7 +91,7 @@ public final class PromptStore {
                 }
             }
             persist();
-            return new JSONArray(items.toString());
+            return snapshot();
         }
     }
 }
