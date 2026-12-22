@@ -661,8 +661,9 @@ public final class YtEngine {
                 catch (Exception e) { errs.append("y2down: ").append(Fmt.humanError(e)).append(" | "); LogBus.w("YouTube", "   y2down falhou: " + Fmt.truncate(Fmt.humanError(e), 200)); }
             }
             if (direct == null) throw new Exception("todos os fallbacks falharam: " + Fmt.truncate(errs.toString(), 350));
+            final String usedLabel = used;
             checkCancel(t);
-            t.phase = "baixando (" + used + ")";
+            t.phase = "baixando (" + usedLabel + ")";
             t.progress = 0;
             File tmpIn = new File(tmpDir, "fallback.bin");
             Map<String, String> h = Net.headers(
@@ -689,13 +690,13 @@ public final class YtEngine {
                             t.progress = (int) Math.min(92, done * 92 / total);
                             if (now - lastReport[0] > 500) {
                                 lastReport[0] = now;
-                                t.phase = "baixando (" + used + ") " + Fmt.size(done) + " / " + Fmt.size(total);
+                                t.phase = "baixando (" + usedLabel + ") " + Fmt.size(done) + " / " + Fmt.size(total);
                             }
                         } else {
                             t.progress = -1;
                             if (now - lastReport[0] > 500) {
                                 lastReport[0] = now;
-                                t.phase = "baixando (" + used + ") " + Fmt.size(done);
+                                t.phase = "baixando (" + usedLabel + ") " + Fmt.size(done);
                             }
                         }
                     },
