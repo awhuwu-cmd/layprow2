@@ -68,6 +68,7 @@ cd "ffmpeg-$FFMPEG_VERSION"
   --disable-debug \
   --disable-symver \
   --disable-ffplay \
+  --enable-ffmpeg \
   --disable-ffprobe \
   --disable-avdevice \
   --disable-avfilter \
