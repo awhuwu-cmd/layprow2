@@ -828,8 +828,12 @@ public final class TikTokManager {
         if (!finalized.contains(pkey)) {
             File tmp = new File(part.getParentFile(), "fix_" + part.getName());
             if (Ffmpeg.finalizeMp4(part, tmp)) {
-                if (part.delete()) { if (!tmp.renameTo(part)) { Storage.copy(tmp, part); tmp.delete(); } }
-                else { tmp.delete(); }
+                if (part.delete()) {
+                    if (!tmp.renameTo(part)) {
+                        try { Storage.copy(tmp, part); tmp.delete(); }
+                        catch (Exception e) { LogBus.w(tag(s), "falha ao finalizar " + part.getName() + ": " + Fmt.humanError(e)); }
+                    }
+                } else { tmp.delete(); }
                 finalized.add(pkey);
             } else {
                 if (tmp.exists()) tmp.delete();
@@ -1038,11 +1042,13 @@ public final class TikTokManager {
                 JSONArray copies = rec.optJSONArray("copies");
                 if (copies == null) {
                     copies = new JSONArray();
-                    JSONObject c = new JSONObject();
-                    c.put("provider", rec.optString("provider"));
-                    c.put("id", rec.optString("remote_id"));
-                    c.put("link", rec.optString("download_page"));
-                    copies.put(c);
+                    try {
+                        JSONObject c = new JSONObject();
+                        c.put("provider", rec.optString("provider"));
+                        c.put("id", rec.optString("remote_id"));
+                        c.put("link", rec.optString("download_page"));
+                        copies.put(c);
+                    } catch (Exception ignored) { }
                 }
                 boolean ok = false;
                 for (int k = 0; k < copies.length(); k++) {
