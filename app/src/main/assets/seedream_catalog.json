@@ -1,0 +1,1411 @@
+{
+ "hosts": {
+  "kie": {
+   "label": "kie.ai — catálogo completo (Seedream, Nano Banana, Flux-2, Kling, Seedance)",
+   "base": "https://api.kie.ai",
+   "keyConfig": "seedream_key_kie",
+   "keyVar": "API_KEY",
+   "panel": "https://kie.ai",
+   "credits": "auto",
+   "models": [
+    "seedream_55",
+    "seedream_55_t2i",
+    "seedream_pro",
+    "seedream_lite",
+    "nanobanana_edit",
+    "flux2_pro",
+    "kling_std",
+    "kling_pro",
+    "seedance_pro",
+    "seedance_lite"
+   ]
+  },
+  "reapi": {
+   "label": "reapi.ai — Seedream 5.5 + 5.0 Pro/Lite; content_filter desligável",
+   "base": "https://reapi.ai",
+   "keyConfig": "seedream_key_reapi",
+   "keyVar": "REAPI_API_KEY",
+   "panel": "https://reapi.ai/settings/credits",
+   "credits": "none",
+   "models": [
+    "reapi_seedream_55",
+    "reapi_seedream_pro",
+    "reapi_seedream_lite"
+   ]
+  },
+  "piapi": {
+   "label": "piapi.ai — Seedream 5.0 Pro (padrão e -less-restriction)",
+   "base": "https://api.piapi.ai",
+   "keyConfig": "seedream_key_piapi",
+   "keyVar": "PIAPI_API_KEY",
+   "panel": "https://piapi.ai/workspace/billing",
+   "credits": "auto",
+   "models": [
+    "piapi_seedream_pro",
+    "piapi_seedream_pro_lr"
+   ]
+  },
+  "evolink": {
+   "label": "evolink.ai — Seedream 5.5 / 5.0 Pro (mais barato)",
+   "base": "https://api.evolink.ai",
+   "keyConfig": "seedream_key_evolink",
+   "keyVar": "EVOLINK_API_KEY",
+   "panel": "https://evolink.ai/dashboard/credits",
+   "credits": "none",
+   "models": [
+    "evolink_seedream_55",
+    "evolink_seedream_pro"
+   ]
+  },
+  "wavespeed": {
+   "label": "wavespeed.ai — Seedream 5.5 / 5.0 Pro (texto e edição)",
+   "base": "https://api.wavespeed.ai",
+   "keyConfig": "seedream_key_wavespeed",
+   "keyVar": "WAVESPEED_API_KEY",
+   "panel": "https://wavespeed.ai/accesskey",
+   "credits": "auto",
+   "models": [
+    "wavespeed_seedream_55_edit",
+    "wavespeed_seedream_55_t2i",
+    "wavespeed_seedream_edit",
+    "wavespeed_seedream_t2i"
+   ]
+  },
+  "vercel": {
+   "label": "Vercel AI Gateway — Seedream 5.0 Pro (texto + edição com referências)",
+   "base": "https://ai-gateway.vercel.sh",
+   "keyConfig": "seedream_key_vercel",
+   "keyVar": "VERCEL_AI_GATEWAY_API_KEY",
+   "panel": "https://vercel.com/ai-gateway",
+   "credits": "none",
+   "models": [
+    "vercel_seedream_edit"
+   ]
+  }
+ },
+ "models": {
+  "seedream_55": {
+   "key": "seedream_55",
+   "host": "kie",
+   "label": "Seedream 5.5 — Image to Image (1K/1.5K/2K/3K, até 10 refs)",
+   "id": "seedream/5-5-image-to-image",
+   "family": "kie_seedream55_img",
+   "category": "image",
+   "credits": "$0,0072 (1K) · $0,0315 (2K) por imagem · 3K não publicado — cada ref. é cobrada à parte",
+   "maxImages": 10,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção",
+     "type": "select",
+     "options": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16",
+      "2:3",
+      "3:2",
+      "21:9"
+     ],
+     "default": "9:16",
+     "suggestFromImage": true,
+     "allowCustom": true
+    },
+    {
+     "key": "size",
+     "label": "Resolução (size)",
+     "type": "select",
+     "options": [
+      "1K",
+      "1.5K",
+      "2K",
+      "3K"
+     ],
+     "default": "2K"
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "png",
+      "jpg",
+      "webp"
+     ],
+     "default": "png",
+     "allowCustom": true
+    },
+    {
+     "key": "nsfw_checker",
+     "label": "NSFW checker (false = sem filtro extra)",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "false"
+    }
+   ],
+   "imageHint": ""
+  },
+  "seedream_55_t2i": {
+   "key": "seedream_55_t2i",
+   "host": "kie",
+   "label": "Seedream 5.5 — Text to Image (1K/1.5K/2K/3K)",
+   "id": "seedream/5-5-text-to-image",
+   "family": "kie_seedream55_t2i_img",
+   "category": "image",
+   "credits": "$0,0072 (1K) · $0,0315 (2K) por imagem · 3K não publicado",
+   "maxImages": 0,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção",
+     "type": "select",
+     "options": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16",
+      "2:3",
+      "3:2",
+      "21:9"
+     ],
+     "default": "9:16",
+     "allowCustom": true
+    },
+    {
+     "key": "size",
+     "label": "Resolução (size)",
+     "type": "select",
+     "options": [
+      "1K",
+      "1.5K",
+      "2K",
+      "3K"
+     ],
+     "default": "2K"
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "png",
+      "jpg",
+      "webp"
+     ],
+     "default": "png",
+     "allowCustom": true
+    },
+    {
+     "key": "nsfw_checker",
+     "label": "NSFW checker",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "false"
+    }
+   ],
+   "imageHint": ""
+  },
+  "seedream_pro": {
+   "key": "seedream_pro",
+   "host": "kie",
+   "label": "Seedream 5 Pro — Image to Image (alta qualidade)",
+   "id": "seedream/5-pro-image-to-image",
+   "family": "seedream_img",
+   "category": "image",
+   "credits": "~30-50 créditos/imagem (estimado)",
+   "maxImages": 10,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção",
+     "type": "select",
+     "options": [
+      "1:1",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "21:9",
+      "9:21",
+      "5:4",
+      "4:5"
+     ],
+     "default": "9:16",
+     "suggestFromImage": true,
+     "allowCustom": true
+    },
+    {
+     "key": "quality",
+     "label": "Qualidade",
+     "type": "select",
+     "options": [
+      "high",
+      "medium",
+      "low"
+     ],
+     "default": "high",
+     "allowCustom": true
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "png",
+      "jpg",
+      "webp"
+     ],
+     "default": "png",
+     "allowCustom": true
+    },
+    {
+     "key": "nsfw_checker",
+     "label": "NSFW checker",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "false"
+    }
+   ],
+   "imageHint": ""
+  },
+  "seedream_lite": {
+   "key": "seedream_lite",
+   "host": "kie",
+   "label": "Seedream 5 Lite — Image to Image (mais barato)",
+   "id": "seedream/5-lite-image-to-image",
+   "family": "seedream_img",
+   "category": "image",
+   "credits": "~10-20 créditos/imagem (estimado, mais barato)",
+   "maxImages": 14,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção",
+     "type": "select",
+     "options": [
+      "1:1",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "21:9",
+      "9:21",
+      "5:4",
+      "4:5"
+     ],
+     "default": "9:16",
+     "suggestFromImage": true,
+     "allowCustom": true
+    },
+    {
+     "key": "quality",
+     "label": "Qualidade",
+     "type": "select",
+     "options": [
+      "high",
+      "medium",
+      "low"
+     ],
+     "default": "high",
+     "allowCustom": true
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "png",
+      "jpg",
+      "webp"
+     ],
+     "default": "png",
+     "allowCustom": true
+    },
+    {
+     "key": "nsfw_checker",
+     "label": "NSFW checker",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "false"
+    }
+   ],
+   "imageHint": ""
+  },
+  "nanobanana_edit": {
+   "key": "nanobanana_edit",
+   "host": "kie",
+   "label": "Google Nano Banana Edit — Image to Image",
+   "id": "google/nano-banana-edit",
+   "family": "google_img",
+   "category": "image",
+   "credits": "~20-30 créditos/imagem (estimado)",
+   "maxImages": 5,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção",
+     "type": "select",
+     "options": [
+      "1:1",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "21:9",
+      "9:21",
+      "5:4",
+      "4:5"
+     ],
+     "default": "9:16",
+     "suggestFromImage": true,
+     "allowCustom": true
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "png",
+      "jpg",
+      "webp"
+     ],
+     "default": "png",
+     "allowCustom": true
+    }
+   ],
+   "imageHint": ""
+  },
+  "flux2_pro": {
+   "key": "flux2_pro",
+   "host": "kie",
+   "label": "Flux-2 Pro — Image to Image",
+   "id": "flux-2/pro-image-to-image",
+   "family": "flux2_img",
+   "category": "image",
+   "credits": "~20-40 créditos/imagem (estimado)",
+   "maxImages": 8,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção",
+     "type": "select",
+     "options": [
+      "1:1",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "21:9",
+      "9:21",
+      "5:4",
+      "4:5"
+     ],
+     "default": "9:16",
+     "suggestFromImage": true,
+     "allowCustom": true
+    },
+    {
+     "key": "resolution",
+     "label": "Resolução",
+     "type": "select",
+     "options": [
+      "1K",
+      "2K",
+      "4K"
+     ],
+     "default": "2K",
+     "allowCustom": true
+    },
+    {
+     "key": "nsfw_checker",
+     "label": "NSFW checker",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "false"
+    }
+   ],
+   "imageHint": ""
+  },
+  "kling_std": {
+   "key": "kling_std",
+   "host": "kie",
+   "label": "Kling 2.1 Standard — Image to Video (720p)",
+   "id": "kling/v2-1-standard",
+   "family": "kling_vid",
+   "category": "video",
+   "credits": "~100-150 créditos / 5s, 720p (estimado)",
+   "maxImages": 1,
+   "params": [
+    {
+     "key": "duration",
+     "label": "Duração (segundos)",
+     "type": "select",
+     "options": [
+      "5",
+      "10"
+     ],
+     "default": "5",
+     "allowCustom": true
+    },
+    {
+     "key": "negative_prompt",
+     "label": "Negative prompt",
+     "type": "text",
+     "default": "blur, distort, and low quality"
+    },
+    {
+     "key": "cfg_scale",
+     "label": "CFG scale",
+     "type": "number",
+     "default": "0.5",
+     "allowCustom": true
+    }
+   ],
+   "imageHint": "1 imagem de referência (frame inicial)"
+  },
+  "kling_pro": {
+   "key": "kling_pro",
+   "host": "kie",
+   "label": "Kling 2.1 Pro — Image to Video (1080p)",
+   "id": "kling/v2-1-pro",
+   "family": "kling_vid",
+   "category": "video",
+   "credits": "~200-300 créditos / 5s, 1080p (estimado)",
+   "maxImages": 1,
+   "params": [
+    {
+     "key": "duration",
+     "label": "Duração (segundos)",
+     "type": "select",
+     "options": [
+      "5",
+      "10"
+     ],
+     "default": "5",
+     "allowCustom": true
+    },
+    {
+     "key": "negative_prompt",
+     "label": "Negative prompt",
+     "type": "text",
+     "default": "blur, distort, and low quality"
+    },
+    {
+     "key": "cfg_scale",
+     "label": "CFG scale",
+     "type": "number",
+     "default": "0.5",
+     "allowCustom": true
+    }
+   ],
+   "imageHint": "1 imagem de referência (frame inicial)"
+  },
+  "seedance_pro": {
+   "key": "seedance_pro",
+   "host": "kie",
+   "label": "Bytedance Seedance V1 Pro — Image to Video",
+   "id": "bytedance/v1-pro-image-to-video",
+   "family": "bytedance_vid",
+   "category": "video",
+   "credits": "~150-250 créditos / 5s (estimado)",
+   "maxImages": 2,
+   "params": [
+    {
+     "key": "duration",
+     "label": "Duração (segundos)",
+     "type": "select",
+     "options": [
+      "5",
+      "10"
+     ],
+     "default": "5",
+     "allowCustom": true
+    },
+    {
+     "key": "video_resolution",
+     "label": "Resolução do vídeo",
+     "type": "select",
+     "options": [
+      "480p",
+      "720p",
+      "1080p"
+     ],
+     "default": "720p",
+     "allowCustom": true
+    },
+    {
+     "key": "camera_fixed",
+     "label": "Câmera fixa",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "false"
+    },
+    {
+     "key": "nsfw_checker",
+     "label": "NSFW checker",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "false"
+    }
+   ],
+   "imageHint": "1 imagem = frame inicial; 2 imagens = inicial + final"
+  },
+  "seedance_lite": {
+   "key": "seedance_lite",
+   "host": "kie",
+   "label": "Bytedance Seedance V1 Lite — Image to Video (mais barato)",
+   "id": "bytedance/v1-lite-image-to-video",
+   "family": "bytedance_vid",
+   "category": "video",
+   "credits": "~80-120 créditos / 5s (estimado, mais barato)",
+   "maxImages": 2,
+   "params": [
+    {
+     "key": "duration",
+     "label": "Duração (segundos)",
+     "type": "select",
+     "options": [
+      "5",
+      "10"
+     ],
+     "default": "5",
+     "allowCustom": true
+    },
+    {
+     "key": "video_resolution",
+     "label": "Resolução do vídeo",
+     "type": "select",
+     "options": [
+      "480p",
+      "720p",
+      "1080p"
+     ],
+     "default": "720p",
+     "allowCustom": true
+    },
+    {
+     "key": "camera_fixed",
+     "label": "Câmera fixa",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "false"
+    },
+    {
+     "key": "nsfw_checker",
+     "label": "NSFW checker",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "false"
+    }
+   ],
+   "imageHint": "1 imagem = frame inicial; 2 imagens = inicial + final"
+  },
+  "reapi_seedream_55": {
+   "key": "reapi_seedream_55",
+   "host": "reapi",
+   "label": "Seedream 5.5 — Text/Image to Image (1K/2K/3K, content_filter desligável)",
+   "id": "doubao-seedream-5-5",
+   "family": "reapi_seedream55_img",
+   "category": "image",
+   "credits": "17 cr (1K) · 30 cr (2K) · 68 cr (3K/2880x2880) por imagem · 1 crédito=$0,001; com ref: 24/37/74 cr",
+   "maxImages": 10,
+   "params": [
+    {
+     "key": "size",
+     "label": "Tamanho (size: tier ou pixels)",
+     "type": "select",
+     "options": [
+      "1K",
+      "1.5K",
+      "2K",
+      "2880x2880",
+      "3840x2160",
+      "2160x3840",
+      "auto"
+     ],
+     "default": "3840x2160",
+     "allowCustom": true
+    },
+    {
+     "key": "background",
+     "label": "Background",
+     "type": "select",
+     "options": [
+      "auto",
+      "opaque",
+      "transparent"
+     ],
+     "default": "auto"
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "png",
+      "jpg",
+      "webp"
+     ],
+     "default": "png",
+     "allowCustom": true
+    },
+    {
+     "key": "content_filter",
+     "label": "Content filter (moderação da imagem final)",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "true"
+    }
+   ],
+   "imageHint": "até 10 referências (opcional)"
+  },
+  "reapi_seedream_pro": {
+   "key": "reapi_seedream_pro",
+   "host": "reapi",
+   "label": "Seedream 5.0 Pro — Text/Image to Image (1K/2K)",
+   "id": "doubao-seedream-5-0-pro",
+   "family": "reapi_seedream_pro_img",
+   "category": "image",
+   "credits": "32 créditos (1K) ou 63 créditos (2K) por imagem — 1 crédito=$0.001",
+   "maxImages": 10,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção",
+     "type": "select",
+     "options": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16",
+      "2:3",
+      "3:2"
+     ],
+     "default": "9:16",
+     "suggestFromImage": true,
+     "allowCustom": true
+    },
+    {
+     "key": "quality",
+     "label": "Qualidade (basic=1K, high=2K)",
+     "type": "select",
+     "options": [
+      "basic",
+      "high"
+     ],
+     "default": "high"
+    },
+    {
+     "key": "content_filter",
+     "label": "Content filter (moderação da imagem final)",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "true"
+    }
+   ],
+   "imageHint": "até 10 referências"
+  },
+  "reapi_seedream_lite": {
+   "key": "reapi_seedream_lite",
+   "host": "reapi",
+   "label": "Seedream 5.0 Lite — Text/Image to Image (2K/3K, lote até 4)",
+   "id": "doubao-seedream-5-0-lite",
+   "family": "reapi_seedream_lite_img",
+   "category": "image",
+   "credits": "preço fixo por imagem em 2K/3K, x N se pedir mais de 1 (n)",
+   "maxImages": 10,
+   "params": [
+    {
+     "key": "size",
+     "label": "Tamanho/aspect ratio (size)",
+     "type": "select",
+     "options": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16",
+      "3:2",
+      "2:3",
+      "21:9",
+      "auto"
+     ],
+     "default": "9:16",
+     "allowCustom": true
+    },
+    {
+     "key": "resolution",
+     "label": "Resolução",
+     "type": "select",
+     "options": [
+      "2K",
+      "3K"
+     ],
+     "default": "2K"
+    },
+    {
+     "key": "n",
+     "label": "Quantidade de imagens por chamada (n)",
+     "type": "select",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "default": "1"
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "jpeg",
+      "png"
+     ],
+     "default": "jpeg"
+    },
+    {
+     "key": "watermark",
+     "label": "Watermark (marca d'água Doubao)",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "false"
+    }
+   ],
+   "imageHint": "até 10 referências"
+  },
+  "piapi_seedream_pro": {
+   "key": "piapi_seedream_pro",
+   "host": "piapi",
+   "label": "Seedream 5.0 Pro — Text/Image to Image (1K/2K, moderação padrão)",
+   "id": "seedream-5-pro",
+   "family": "piapi_seedream_img",
+   "category": "image",
+   "credits": "$0.068 (1K) ou $0.136 (2K) por imagem — 1ª ref. grátis, extras +$0.003",
+   "maxImages": 10,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção",
+     "type": "select",
+     "options": [
+      "1:1",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "21:9",
+      "5:4",
+      "4:5"
+     ],
+     "default": "9:16",
+     "suggestFromImage": true,
+     "allowCustom": true
+    },
+    {
+     "key": "size",
+     "label": "Tamanho (1K=padrão, 2K=~2x pixels)",
+     "type": "select",
+     "options": [
+      "1K",
+      "2K"
+     ],
+     "default": "1K"
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "jpeg",
+      "png",
+      "webp"
+     ],
+     "default": "jpeg",
+     "allowCustom": true
+    }
+   ],
+   "imageHint": "até 10 referências"
+  },
+  "piapi_seedream_pro_lr": {
+   "key": "piapi_seedream_pro_lr",
+   "host": "piapi",
+   "label": "Seedream 5.0 Pro Less Restriction — moderação permissiva, +25% custo",
+   "id": "seedream-5-pro-less-restriction",
+   "family": "piapi_seedream_img",
+   "category": "image",
+   "credits": "$0.085 (1K) ou $0.17 (2K) por imagem — moderação permissiva (+25%); rejeição não é reprocessada (créditos estornados)",
+   "maxImages": 10,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção",
+     "type": "select",
+     "options": [
+      "1:1",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "21:9",
+      "5:4",
+      "4:5"
+     ],
+     "default": "9:16",
+     "suggestFromImage": true,
+     "allowCustom": true
+    },
+    {
+     "key": "size",
+     "label": "Tamanho (1K=padrão, 2K=~2x pixels)",
+     "type": "select",
+     "options": [
+      "1K",
+      "2K"
+     ],
+     "default": "1K"
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "jpeg",
+      "png",
+      "webp"
+     ],
+     "default": "jpeg",
+     "allowCustom": true
+    }
+   ],
+   "imageHint": "até 10 referências"
+  },
+  "evolink_seedream_55": {
+   "key": "evolink_seedream_55",
+   "host": "evolink",
+   "label": "Seedream 5.5 — Text/Image to Image (1K/1.5K/2K/3K, fundo transparente)",
+   "id": "doubao-seedream-5.5",
+   "family": "evolink_seedream_img",
+   "category": "image",
+   "credits": "$0.016 (1K/1.5K) · $0.028 (2K) · $0.064 (3K) por imagem — cada ref. +$0.0064",
+   "maxImages": 10,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção / size",
+     "type": "select",
+     "options": [
+      "auto",
+      "1:1",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "16:9",
+      "9:16",
+      "4:5",
+      "5:4",
+      "21:9",
+      "9:21"
+     ],
+     "default": "9:16",
+     "suggestFromImage": true,
+     "allowCustom": true
+    },
+    {
+     "key": "quality",
+     "label": "Qualidade",
+     "type": "select",
+     "options": [
+      "1K",
+      "1.5K",
+      "2K",
+      "3K"
+     ],
+     "default": "1.5K"
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "jpeg",
+      "png"
+     ],
+     "default": "jpeg"
+    },
+    {
+     "key": "watermark",
+     "label": "Watermark",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "false"
+    },
+    {
+     "key": "background",
+     "label": "Background (transparent exige 1 ref. com alpha)",
+     "type": "select",
+     "options": [
+      "opaque",
+      "transparent"
+     ],
+     "default": "opaque"
+    }
+   ],
+   "imageHint": "até 10 referências (upload direto no EvoLink)"
+  },
+  "evolink_seedream_pro": {
+   "key": "evolink_seedream_pro",
+   "host": "evolink",
+   "label": "Seedream 5.0 Pro — Text/Image to Image (1K/1.5K/2K, -25% vs oficial)",
+   "id": "doubao-seedream-5.0-pro",
+   "family": "evolink_seedream_img",
+   "category": "image",
+   "credits": "$0.034 (1K/1.5K) ou $0.068 (2K) por imagem — cada ref. +$0.0023",
+   "maxImages": 10,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção / size",
+     "type": "select",
+     "options": [
+      "auto",
+      "1:1",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "16:9",
+      "9:16",
+      "4:5",
+      "5:4",
+      "21:9",
+      "9:21"
+     ],
+     "default": "9:16",
+     "suggestFromImage": true,
+     "allowCustom": true
+    },
+    {
+     "key": "quality",
+     "label": "Qualidade",
+     "type": "select",
+     "options": [
+      "1K",
+      "1.5K",
+      "2K"
+     ],
+     "default": "1.5K"
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "jpeg",
+      "png"
+     ],
+     "default": "jpeg"
+    },
+    {
+     "key": "watermark",
+     "label": "Watermark",
+     "type": "select",
+     "options": [
+      "false",
+      "true"
+     ],
+     "default": "false"
+    },
+    {
+     "key": "background",
+     "label": "Background (transparent exige 1 ref. com alpha)",
+     "type": "select",
+     "options": [
+      "opaque",
+      "transparent"
+     ],
+     "default": "opaque"
+    }
+   ],
+   "imageHint": "até 10 referências (upload direto no EvoLink)"
+  },
+  "wavespeed_seedream_55_edit": {
+   "key": "wavespeed_seedream_55_edit",
+   "host": "wavespeed",
+   "label": "Seedream 5.5 Edit — edição com 1-10 referências (1k/1.5k/2k/3k)",
+   "id": "bytedance/seedream-v5.5/edit",
+   "family": "wavespeed_seedream55_edit_img",
+   "category": "image",
+   "credits": "$0.019 (1K) por imagem · 1.5K/2K/3K cobram mais",
+   "maxImages": 10,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção (auto = segue a 1ª ref.)",
+     "type": "select",
+     "options": [
+      "auto",
+      "1:1",
+      "1:2",
+      "2:1",
+      "1:3",
+      "3:1",
+      "2:3",
+      "3:2",
+      "3:4",
+      "4:3",
+      "4:5",
+      "5:4",
+      "9:16",
+      "16:9",
+      "9:21",
+      "21:9"
+     ],
+     "default": "auto",
+     "suggestFromImage": true,
+     "allowCustom": true
+    },
+    {
+     "key": "resolution",
+     "label": "Resolução",
+     "type": "select",
+     "options": [
+      "1k",
+      "1.5k",
+      "2k",
+      "3k"
+     ],
+     "default": "1k"
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "jpeg",
+      "png",
+      "webp"
+     ],
+     "default": "jpeg",
+     "allowCustom": true
+    },
+    {
+     "key": "background",
+     "label": "Background",
+     "type": "select",
+     "options": [
+      "auto",
+      "opaque",
+      "transparent"
+     ],
+     "default": "auto"
+    }
+   ],
+   "imageHint": "1 a 10 imagens de referência"
+  },
+  "wavespeed_seedream_55_t2i": {
+   "key": "wavespeed_seedream_55_t2i",
+   "host": "wavespeed",
+   "label": "Seedream 5.5 — texto para imagem, sem referência (1k/1.5k/2k/3k)",
+   "id": "bytedance/seedream-v5.5",
+   "family": "wavespeed_seedream55_t2i_img",
+   "category": "image",
+   "credits": "$0.019 (1K) por imagem · 1.5K/2K/3K cobram mais",
+   "maxImages": 0,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção",
+     "type": "select",
+     "options": [
+      "1:1",
+      "1:2",
+      "2:1",
+      "1:3",
+      "3:1",
+      "2:3",
+      "3:2",
+      "3:4",
+      "4:3",
+      "4:5",
+      "5:4",
+      "9:16",
+      "16:9",
+      "9:21",
+      "21:9"
+     ],
+     "default": "9:16",
+     "allowCustom": true
+    },
+    {
+     "key": "resolution",
+     "label": "Resolução",
+     "type": "select",
+     "options": [
+      "1k",
+      "1.5k",
+      "2k",
+      "3k"
+     ],
+     "default": "1k"
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "jpeg",
+      "png",
+      "webp"
+     ],
+     "default": "jpeg",
+     "allowCustom": true
+    },
+    {
+     "key": "background",
+     "label": "Background",
+     "type": "select",
+     "options": [
+      "auto",
+      "opaque",
+      "transparent"
+     ],
+     "default": "auto"
+    }
+   ],
+   "imageHint": ""
+  },
+  "wavespeed_seedream_edit": {
+   "key": "wavespeed_seedream_edit",
+   "host": "wavespeed",
+   "label": "Seedream 5.0 Pro Edit — edição com 1-10 imagens de referência (1K/1.5K/2K)",
+   "id": "bytedance/seedream-v5.0-pro/edit",
+   "family": "wavespeed_seedream_edit_img",
+   "category": "image",
+   "credits": "$0.045 (1K/1.5K) ou $0.090 (2K) por imagem — 1ª ref. grátis, extras +$0.003",
+   "maxImages": 10,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção (auto = segue a 1ª ref.)",
+     "type": "select",
+     "options": [
+      "auto",
+      "1:1",
+      "1:2",
+      "2:1",
+      "1:3",
+      "3:1",
+      "2:3",
+      "3:2",
+      "3:4",
+      "4:3",
+      "4:5",
+      "5:4",
+      "9:16",
+      "16:9",
+      "9:21",
+      "21:9"
+     ],
+     "default": "auto",
+     "suggestFromImage": true,
+     "allowCustom": true
+    },
+    {
+     "key": "resolution",
+     "label": "Resolução (1k/1.5k custam igual, 2k custa mais)",
+     "type": "select",
+     "options": [
+      "1k",
+      "1.5k",
+      "2k"
+     ],
+     "default": "1.5k"
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "jpeg",
+      "png"
+     ],
+     "default": "jpeg",
+     "allowCustom": true
+    },
+    {
+     "key": "prompt_optimization_mode",
+     "label": "Otimização do prompt (fast = mais rápido, menos fiel)",
+     "type": "select",
+     "options": [
+      "standard",
+      "fast"
+     ],
+     "default": "standard"
+    }
+   ],
+   "imageHint": "1 a 10 imagens de referência"
+  },
+  "wavespeed_seedream_t2i": {
+   "key": "wavespeed_seedream_t2i",
+   "host": "wavespeed",
+   "label": "Seedream 5.0 Pro — texto para imagem, sem referência (1K/1.5K/2K)",
+   "id": "bytedance/seedream-v5.0-pro",
+   "family": "wavespeed_seedream_t2i_img",
+   "category": "image",
+   "credits": "$0.045 (1K/1.5K) ou $0.090 (2K) por imagem gerada",
+   "maxImages": 0,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção",
+     "type": "select",
+     "options": [
+      "1:1",
+      "1:2",
+      "2:1",
+      "1:3",
+      "3:1",
+      "2:3",
+      "3:2",
+      "3:4",
+      "4:3",
+      "4:5",
+      "5:4",
+      "9:16",
+      "16:9",
+      "9:21",
+      "21:9"
+     ],
+     "default": "9:16",
+     "allowCustom": true
+    },
+    {
+     "key": "resolution",
+     "label": "Resolução (1k/1.5k custam igual, 2k custa mais)",
+     "type": "select",
+     "options": [
+      "1k",
+      "1.5k",
+      "2k"
+     ],
+     "default": "1.5k"
+    },
+    {
+     "key": "output_format",
+     "label": "Formato de saída",
+     "type": "select",
+     "options": [
+      "jpeg",
+      "png",
+      "webp"
+     ],
+     "default": "jpeg",
+     "allowCustom": true
+    },
+    {
+     "key": "prompt_optimization_mode",
+     "label": "Otimização do prompt (fast = mais rápido, menos fiel)",
+     "type": "select",
+     "options": [
+      "standard",
+      "fast"
+     ],
+     "default": "standard"
+    }
+   ],
+   "imageHint": ""
+  },
+  "vercel_seedream_edit": {
+   "key": "vercel_seedream_edit",
+   "host": "vercel",
+   "label": "Seedream 5.0 Pro — Image to Image (até 10 referências)",
+   "id": "bytedance/seedream-5.0-pro",
+   "family": "vercel_seedream_img",
+   "category": "image",
+   "credits": "preço por imagem conforme resolução; edição também pode contabilizar a imagem de entrada",
+   "maxImages": 10,
+   "params": [
+    {
+     "key": "aspect_ratio",
+     "label": "Proporção",
+     "type": "select",
+     "options": [
+      "auto",
+      "1:1",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "21:9",
+      "9:21",
+      "5:4",
+      "4:5"
+     ],
+     "default": "auto",
+     "suggestFromImage": true,
+     "allowCustom": true
+    }
+   ],
+   "imageHint": "1 a 10 imagens de referência (enviadas em base64, sem upload)"
+  }
+ }
+}

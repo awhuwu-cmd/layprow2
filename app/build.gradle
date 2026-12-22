@@ -1,0 +1,60 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.narezany.nexo'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.narezany.nexo"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            def ks = System.getenv("NEXO_KEYSTORE")
+            if (ks != null && new File(ks).exists()) {
+                storeFile file(ks)
+                storePassword System.getenv("NEXO_STORE_PASSWORD")
+                keyAlias System.getenv("NEXO_KEY_ALIAS") ?: "nexo"
+                keyPassword System.getenv("NEXO_KEY_PASSWORD") ?: System.getenv("NEXO_STORE_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            signingConfig signingConfigs.release.storeFile != null ? signingConfigs.release : signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release.storeFile != null ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/*.kotlin_module', 'META-INF/AL2.0', 'META-INF/LGPL2.1']
+        }
+    }
+
+    androidResources {
+        noCompress += ['so']
+    }
+}
+
+dependencies {
+    implementation 'com.github.TeamNewPipe:NewPipeExtractor:v0.27.2'
+}

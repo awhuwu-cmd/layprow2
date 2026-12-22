@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>NEXO</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="logo">N</span><span class="brand-name">NEXO</span></div>
+  <div class="topstat" id="topstat">carregando…</div>
+</header>
+
+<main id="main">
+
+  <!-- ============================== INÍCIO ============================== -->
+  <section id="tab-home" class="tab active">
+    <div id="perm-banner" class="banner hidden">
+      <div class="banner-text">
+        <b>Armazenamento limitado</b>
+        <span>Sem acesso total, os arquivos vão para a pasta do app (Android/data/com.narezany.nexo). Libere para salvar em Download/Nexo.</span>
+      </div>
+      <button class="btn sm primary" onclick="App.openStorageSettings()">Liberar acesso</button>
+    </div>
+    <div class="grid stats" id="home-stats"></div>
+    <div class="card">
+      <div class="card-h"><span>Rodando agora</span><span class="muted" id="home-active-count"></span></div>
+      <div id="home-active" class="list"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><span>Últimas linhas do log</span><button class="link" onclick="App.go('settings','dev')">abrir console</button></div>
+      <pre id="home-logs" class="mono small logpreview"></pre>
+    </div>
+  </section>
+
+  <!-- ============================== TIKTOK ============================== -->
+  <section id="tab-tiktok" class="tab">
+    <div class="card">
+      <div class="card-h"><span>Gravar lives</span><span class="muted">várias ao mesmo tempo</span></div>
+      <label class="lbl" for="tt-users">Usuários do TikTok (@ ou link do perfil)</label>
+      <textarea id="tt-users" rows="2" placeholder="@fulano, @ciclano (um por linha ou separados por vírgula)"></textarea>
+      <label class="chk"><input type="checkbox" id="tt-loop"><span>Modo plantão (loop): grava e espera a próxima live</span></label>
+      <div class="row wrap">
+        <button class="btn primary" onclick="App.ttStart()">Iniciar gravação</button>
+        <button class="btn" onclick="App.ttStopAll()">Parar todas</button>
+        <button class="btn" onclick="App.ttTestAccounts()">Testar contas</button>
+      </div>
+      <div class="hint">Cada usuário roda em uma sessão própria: dá para gravar quantas lives quiser ao mesmo tempo, com upload e reconexão independentes. <span id="tt-ffmpeg-hint"></span></div>
+      <div id="tt-start-hint" class="hint"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><span>Consultar live</span></div>
+      <div class="row">
+        <input id="tt-check-user" class="grow" placeholder="@usuario">
+        <button class="btn" onclick="App.ttCheck()">Verificar</button>
+      </div>
+      <div id="tt-check-result" class="hint"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><span>Sessões</span><span class="muted" id="tt-active-count"></span></div>
+      <div id="tt-sessions" class="list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><span>Histórico, links e baixar enviados</span></div>
+      <div class="row wrap">
+        <input id="tt-hist-user" class="grow" placeholder="@usuario">
+        <button class="btn" onclick="App.ttHistory()">Histórico</button>
+        <button class="btn" onclick="App.ttLinks()">Links .txt</button>
+        <button class="btn" onclick="App.ttDownloadSent()">Baixar enviados</button>
+      </div>
+      <div id="tt-hist-hint" class="hint"></div>
+      <div id="tt-history" class="list"></div>
+      <pre id="tt-links" class="mono small hidden"></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><span>Arquivos salvos</span><button class="link" onclick="App.refreshOutput('tiktok')">atualizar</button></div>
+      <div class="hint" id="tiktok-out-dir"></div>
+      <div id="tiktok-out" class="files"></div>
+    </div>
+  </section>
+
+  <!-- ============================== SEEDREAM ============================== -->
+  <section id="tab-seedream" class="tab">
+    <div class="card">
+      <div class="card-h"><span>Gerar</span></div>
+      <div class="row">
+        <div class="col"><label class="lbl" for="sr-host">Host</label><select id="sr-host"></select></div>
+        <div class="col grow"><label class="lbl" for="sr-model">Modelo</label><select id="sr-model"></select></div>
+      </div>
+      <div id="sr-model-info" class="hint"></div>
+
+      <label class="lbl" for="sr-prompt">Prompt</label>
+      <textarea id="sr-prompt" rows="3" placeholder="Descreva o que quer gerar…"></textarea>
+      <div class="row wrap">
+        <button class="btn sm" onclick="App.srTogglePrompts()">Prompts salvos</button>
+        <button class="btn sm" onclick="App.srSavePrompt()">Salvar prompt</button>
+        <button class="btn sm" onclick="App.srClearPrompt()">Limpar</button>
+      </div>
+      <div id="sr-prompt-list" class="list hidden"></div>
+
+      <label class="lbl">Imagens de referência <span class="muted" id="sr-ref-limit"></span></label>
+      <div id="sr-refs" class="refs"></div>
+      <div class="row wrap">
+        <button class="btn sm" onclick="App.srPick()">Adicionar imagens</button>
+        <button class="btn sm" onclick="App.srClearRefs()">Limpar referências</button>
+      </div>
+
+      <div id="sr-params" class="params"></div>
+
+      <div class="row wrap">
+        <button class="btn primary" onclick="App.srGenerate()">Gerar</button>
+        <button class="btn" onclick="App.srCredits()">Consultar saldo</button>
+        <button class="btn sm" onclick="App.srOpenPanel()">Painel do host</button>
+      </div>
+      <div id="sr-credit" class="hint"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><span>Histórico de gerações</span><button class="link" onclick="App.srClearHistory()">limpar concluídas</button></div>
+      <div id="sr-tasks" class="list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><span>Arquivos gerados</span><button class="link" onclick="App.refreshOutput('seedream')">atualizar</button></div>
+      <div class="hint" id="seedream-out-dir"></div>
+      <div id="seedream-out" class="files"></div>
+    </div>
+  </section>
+
+  <!-- ============================== YOUTUBE ============================== -->
+  <section id="tab-youtube" class="tab">
+    <div class="card">
+      <div class="card-h"><span>Baixar do YouTube</span></div>
+      <div class="row">
+        <input id="yt-url" class="grow" placeholder="https://www.youtube.com/watch?v=…">
+        <button class="btn primary" onclick="App.ytAnalyze()">Analisar</button>
+      </div>
+      <div id="yt-analysis" class="yt-analysis"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><span>Downloads</span><button class="link" onclick="App.ytClear()">limpar concluídos</button></div>
+      <div id="yt-tasks" class="list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><span>Arquivos baixados</span><button class="link" onclick="App.refreshOutput('youtube')">atualizar</button></div>
+      <div class="hint" id="youtube-out-dir"></div>
+      <div id="youtube-out" class="files"></div>
+    </div>
+  </section>
+
+  <!-- ============================== AJUSTES ============================== -->
+  <section id="tab-settings" class="tab">
+    <div class="card">
+      <div class="chips" id="set-tabs">
+        <button data-sub="geral" class="chip on">Geral</button>
+        <button data-sub="tiktok" class="chip">TikTok</button>
+        <button data-sub="seedream" class="chip">Seedream</button>
+        <button data-sub="youtube" class="chip">YouTube</button>
+        <button data-sub="dev" class="chip">Desenvolvedor</button>
+        <button data-sub="json" class="chip">JSON avançado</button>
+      </div>
+    </div>
+
+    <div id="set-geral" class="set-panel"></div>
+    <div id="set-tiktok" class="set-panel hidden"></div>
+    <div id="set-seedream" class="set-panel hidden"></div>
+    <div id="set-youtube" class="set-panel hidden"></div>
+
+    <div id="set-dev" class="set-panel hidden">
+      <div class="card">
+        <div class="card-h"><span>Diagnóstico</span></div>
+        <div id="dev-stats" class="grid stats"></div>
+        <div class="row wrap">
+          <button class="btn sm" onclick="App.dev('ffmpeg_check')">Verificar FFmpeg</button>
+          <button class="btn sm" onclick="App.dev('storage_fix')">Testar pastas</button>
+          <button class="btn sm" onclick="App.dev('perm_refresh')">Rever permissão</button>
+          <button class="btn sm" onclick="App.openStorageSettings()">Config. armazenamento</button>
+          <button class="btn sm" onclick="App.dev('log_export')">Exportar log</button>
+          <button class="btn sm" onclick="App.dev('log_clear')">Limpar log</button>
+          <button class="btn sm" onclick="App.copyDiag()">Copiar diagnóstico</button>
+        </div>
+        <div id="dev-last-action" class="hint"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span>Log em tempo real</span><span class="muted" id="log-count"></span></div>
+        <div class="log-tools">
+          <select id="log-level" onchange="App.onLogFilter()">
+            <option value="all">todos</option>
+            <option value="debug">debug</option>
+            <option value="info">info</option>
+            <option value="warn">warn</option>
+            <option value="error">error</option>
+          </select>
+          <select id="log-tag" onchange="App.onLogFilter()"><option value="all">todas as tags</option></select>
+          <input id="log-q" class="grow" placeholder="filtrar texto…" oninput="App.onLogFilter()">
+        </div>
+        <div class="log-tools">
+          <label class="chk sm"><input type="checkbox" id="log-pause" onchange="App.onLogFilter()"><span>Pausar</span></label>
+          <label class="chk sm"><input type="checkbox" id="log-auto" checked><span>Auto-rolar</span></label>
+          <label class="chk sm"><input type="checkbox" id="log-debug" checked onchange="App.onLogFilter()"><span>Mostrar debug</span></label>
+          <button class="btn sm" onclick="App.clearLogView()">Limpar tela</button>
+        </div>
+        <div id="log-console" class="log-console"></div>
+      </div>
+    </div>
+
+    <div id="set-json" class="set-panel hidden">
+      <div class="card">
+        <div class="card-h"><span>Configuração completa (JSON)</span></div>
+        <div class="hint">Todos os parâmetros do app, sem cortes. Aplicar substitui a configuração inteira: campos ausentes voltam ao padrão.</div>
+        <textarea id="json-editor" rows="18" class="mono" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="row wrap">
+          <button class="btn primary" onclick="App.applyJson()">Aplicar JSON</button>
+          <button class="btn" onclick="App.loadJsonEditor()">Recarregar do app</button>
+          <button class="btn danger" onclick="App.resetCfg()">Restaurar padrões</button>
+        </div>
+        <div id="json-status" class="hint"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom" id="nav">
+  <button data-tab="home" class="on"><span class="nav-ico">▦</span><span>Início</span></button>
+  <button data-tab="tiktok"><span class="nav-ico">▶</span><span>TikTok</span></button>
+  <button data-tab="seedream"><span class="nav-ico">✦</span><span>Seedream</span></button>
+  <button data-tab="youtube"><span class="nav-ico">▼</span><span>YouTube</span></button>
+  <button data-tab="settings"><span class="nav-ico">⚙</span><span>Ajustes</span></button>
+</nav>
+
+<div id="toast" class="toast"></div>
+<script src="nexo-core.js"></script>
+<script src="nexo-settings.js"></script>
+<script src="nexo-tiktok.js"></script>
+<script src="nexo-seedream.js"></script>
+<script src="nexo-youtube.js"></script>
+<script src="nexo-boot.js"></script>
+</body>
+</html>
