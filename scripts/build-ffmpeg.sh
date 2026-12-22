@@ -84,7 +84,7 @@ cd "ffmpeg-$FFMPEG_VERSION"
   --extra-ldflags="-Wl,--gc-sections" \
   --enable-protocol=file,pipe \
   --enable-demuxer=flv,live_flv,mov,matroska,ogg,mpegts,aac,mp3,image2,mjpeg \
-  --enable-muxer=mp4,mov,ipod,matroska,webm,segment,ogg,mp3,adts \
+  --enable-muxer=mp4,mov,ipod,matroska,webm,segment,ogg,mp3,adts,flv \
   --enable-parser=h264,hevc,aac,mpeg4video,vp9,av1,opus,vorbis,flac,mjpeg \
   --enable-bsf=extract_extradata,aac_adtstoasc,h264_mp4toannexb,hevc_mp4toannexb,vp9_superframe,av1_frame_merge,setts,dump_extra
 
