@@ -1151,7 +1151,8 @@ public final class TikTokManager {
                     LogBus.e("TikTok", "[TESTE] Gofile ERRO: " + Fmt.humanError(e));
                 }
             } else LogBus.w("TikTok", "[TESTE] token do Gofile vazio.");
-            LogBus.i("TikTok", "[TESTE] cookies TikTok: " + (TikTokApi.hasSessionCookie() ? "sessionid presente" : "sem sessionid (pode funcionar mesmo assim)"));
+            LogBus.i("TikTok", "[TESTE] verificando conta TikTok pelos cookies…");
+            TikTokApi.refreshAccountSync(true);
         });
     }
 }

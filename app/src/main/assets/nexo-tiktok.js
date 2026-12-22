@@ -61,6 +61,51 @@
     catch (e) { toast(e.message || String(e)); }
   };
 
+  App.ttCheckAccount = function () {
+    try {
+      NX.act('tiktok_account_check', { log: true });
+      S.tiktokAccount = { state: 'checking', detail: 'verificando conta pelos cookies…' };
+      App.updateTikTok();
+      toast('Verificando conta TikTok pelos cookies…');
+      App.pollNow(700);
+    } catch (e) { toast(e.message || String(e)); }
+  };
+
+  App.updateTikTokAccount = function () {
+    var el = NX.$('tt-account');
+    if (!el) return;
+    var a = S.tiktokAccount;
+    var html = '';
+    if (!a) {
+      html = '<span class="badge info">verificando</span> verificando conta pelos cookies…';
+    } else if (a.state === 'ok' || a.ok) {
+      html = '<span class="badge ok">logado</span> Conta nos cookies: <b>@' + esc(a.username || '?') + '</b><br>' +
+        'O TikTok confirmou a sessão. Os cookies estão válidos para consultar lives.';
+    } else if (a.state === 'no_sessionid') {
+      html = '<span class="badge warn">sem sessionid</span> ' + esc(a.detail || "SEM 'sessionid' — exportado deslogado.") +
+        '<br>Dá para gravar mesmo assim, mas a detecção de lives pode falhar mais.';
+    } else if (a.state === 'no_cookies') {
+      html = '<span class="badge warn">sem cookies</span> ' + esc(a.detail || 'cookies do TikTok não configurados — rodando sem sessão') +
+        '<br>Opcional, mas recomendado para detecção confiável.';
+    } else if (a.state === 'unconfirmed') {
+      html = '<span class="badge err">não confirmada</span> ' + esc(a.detail || 'sessão expirada ou endpoint mudou');
+    } else if (a.state === 'error') {
+      html = '<span class="badge err">erro</span> ' + esc(a.detail || 'não consegui confirmar a conta');
+    } else if (a.state === 'checking' || a.state === 'pending') {
+      html = '<span class="badge info">verificando</span> ' + esc(a.detail || 'verificando conta pelos cookies…');
+    } else {
+      html = '<span class="badge warn">' + esc(a.state || '?') + '</span> ' + esc(a.detail || '');
+    }
+    if (a && a.checkedAt) {
+      try {
+        var d = new Date(a.checkedAt);
+        var hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2), ss = ('0' + d.getSeconds()).slice(-2);
+        html += '<br><span class="muted">verificado às ' + hh + ':' + mm + ':' + ss + '</span>';
+      } catch (e) { }
+    }
+    el.innerHTML = html;
+  };
+
   App.ttCheck = function () {
     var input = NX.$('tt-check-user');
     var user = NX.cleanUser(input ? input.value : '');
@@ -204,6 +249,7 @@
       if (S.stats && S.stats.ffmpeg === false) fh.innerHTML = '<span style="color:var(--err)">FFmpeg ausente — a gravação não vai funcionar.</span>';
       else fh.textContent = '';
     }
+    App.updateTikTokAccount();
   };
 
   App.ttHistFor = function (user) {

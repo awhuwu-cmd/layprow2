@@ -66,7 +66,182 @@ public final class TikTokApi {
 
     public static boolean hasSessionCookie() {
         String c = cookieHeader();
-        return c.contains("sessionid=");
+        for (String part : c.split(";")) {
+            String p = part.trim();
+            int i = p.indexOf('=');
+            if (i > 0 && "sessionid".equals(p.substring(0, i).trim()) && i + 1 < p.length() && !p.substring(i + 1).trim().isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Resultado da verificação da conta logada nos cookies do TikTok. */
+    public static class Account {
+        public boolean configured = false;
+        public boolean hasSessionId = false;
+        public boolean ok = false;
+        public String username = "";
+        public String state = "no_cookies";
+        public String detail = "";
+        public long checkedAt = 0;
+
+        public JSONObject toJson() {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("configured", configured);
+                o.put("hasSessionId", hasSessionId);
+                o.put("ok", ok);
+                o.put("username", username);
+                o.put("state", state);
+                o.put("detail", detail);
+                o.put("checkedAt", checkedAt);
+            } catch (Exception ignored) { }
+            return o;
+        }
+    }
+
+    private static volatile Account lastAccount = null;
+    private static volatile boolean accountCheckRunning = false;
+    private static volatile boolean accountCheckPending = false;
+    private static final Object ACCOUNT_LOCK = new Object();
+
+    public static Account cachedAccount() { return lastAccount; }
+
+    public static void invalidateAccount() { lastAccount = null; }
+
+    public static JSONObject cachedAccountJson() {
+        Account a = lastAccount;
+        if (a == null) {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("state", accountCheckRunning ? "checking" : "pending");
+                o.put("detail", accountCheckRunning ? "verificando conta pelos cookies…" : "toque em “verificar conta” para consultar os cookies");
+                o.put("ok", false);
+            } catch (Exception ignored) { }
+            return o;
+        }
+        return a.toJson();
+    }
+
+    /**
+     * Consulta a conta logada usando os cookies salvos (mesmo endpoint usado pelo script original).
+     * Nunca expõe os valores dos cookies; apenas o estado e o @ da conta.
+     */
+    public static Account checkAccount() {
+        Account a = new Account();
+        a.checkedAt = System.currentTimeMillis();
+        String text = Config.getString("tiktok_cookies_text", "").trim();
+        String path = Config.getString("tiktok_cookies_path", "").trim();
+        boolean pathExists = false;
+        if (!path.isEmpty()) {
+            try { File f = new File(path); pathExists = f.exists() && f.isFile(); } catch (Exception ignored) { }
+        }
+        a.configured = !text.isEmpty() || pathExists;
+        String cookies = cookieHeader();
+        if (cookies.isEmpty()) {
+            a.state = "no_cookies";
+            if (!a.configured) {
+                a.detail = "cookies.txt não existe/não configurado — rodando sem sessão";
+            } else if (!text.isEmpty() || pathExists) {
+                a.detail = "cookies configurados, mas sem cookies do tiktok.com (formato Netscape?)";
+            } else {
+                a.detail = "sem cookies do tiktok.com — rodando sem sessão";
+            }
+            return a;
+        }
+        a.hasSessionId = hasSessionCookie();
+        if (!a.hasSessionId) {
+            a.state = "no_sessionid";
+            a.detail = "SEM 'sessionid' — exportado deslogado. Exporte de novo logado.";
+            return a;
+        }
+        String ua = Config.getString("tiktok_user_agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36");
+        Map<String, String> h = Net.headers(
+                "User-Agent", ua,
+                "Accept", "application/json, text/plain, */*",
+                "Accept-Language", "en-US,en;q=0.9",
+                "Referer", "https://www.tiktok.com/",
+                "Cookie", cookies);
+        Net.Response r;
+        try {
+            r = Net.get("https://www.tiktok.com/passport/web/account/info/?aid=1988&app_language=en&device_platform=web_pc", h, 20000, 20000);
+        } catch (Exception e) {
+            a.state = "error";
+            a.detail = "tem sessionid, mas não consegui confirmar a conta (" + Fmt.humanError(e) + ")";
+            return a;
+        }
+        if (!r.ok()) {
+            a.state = "error";
+            a.detail = "tem sessionid, mas não consegui confirmar a conta (HTTP " + r.code + ")";
+            return a;
+        }
+        try {
+            JSONObject root = new JSONObject(r.body);
+            JSONObject data = root.optJSONObject("data");
+            String name = data == null ? "" : data.optString("username", data.optString("screen_name", "")).trim();
+            if (name.isEmpty() && data != null) name = data.optString("screen_name", "").trim();
+            if (!name.isEmpty()) {
+                a.ok = true;
+                a.username = name;
+                a.state = "ok";
+                a.detail = "logado como @" + name;
+                return a;
+            }
+            a.state = "unconfirmed";
+            String msg = root.optString("message", "");
+            a.detail = "tem sessionid, mas o TikTok não confirmou a conta (sessão expirada ou endpoint mudou)";
+            if (!msg.isEmpty() && !"success".equalsIgnoreCase(msg)) a.detail += " [" + Fmt.truncate(msg, 80) + "]";
+        } catch (Exception e) {
+            a.state = "unconfirmed";
+            a.detail = "tem sessionid, mas o TikTok não confirmou a conta (resposta inválida do endpoint)";
+        }
+        return a;
+    }
+
+    public static void logAccount(Account a) {
+        if (a == null) return;
+        if (a.ok) LogBus.i("TikTok", "[COOKIE] ✔ logado como @" + a.username);
+        else if ("no_sessionid".equals(a.state)) LogBus.w("TikTok", "[COOKIE] ✘ SEM 'sessionid' — exportado deslogado. Exporte de novo logado.");
+        else if ("no_cookies".equals(a.state)) LogBus.w("TikTok", "[COOKIE] ✘ " + a.detail);
+        else if ("unconfirmed".equals(a.state)) LogBus.w("TikTok", "[COOKIE] ? " + a.detail);
+        else LogBus.w("TikTok", "[COOKIE] ? " + a.detail);
+    }
+
+    public static Account refreshAccountSync(boolean log) {
+        Account a = checkAccount();
+        lastAccount = a;
+        if (log) logAccount(a);
+        return a;
+    }
+
+    public static void refreshAccountAsync(boolean log) {
+        synchronized (ACCOUNT_LOCK) {
+            if (accountCheckRunning) {
+                accountCheckPending = true;
+                return;
+            }
+            accountCheckRunning = true;
+        }
+        Thread t = new Thread(() -> {
+            boolean again = true;
+            while (again) {
+                try {
+                    refreshAccountSync(log);
+                } catch (Throwable ignored) {
+                }
+                synchronized (ACCOUNT_LOCK) {
+                    if (accountCheckPending) {
+                        accountCheckPending = false;
+                    } else {
+                        accountCheckRunning = false;
+                        again = false;
+                    }
+                }
+            }
+        }, "nexo-tiktok-account");
+        t.setDaemon(true);
+        t.start();
     }
 
     public static Live check(String username) throws Exception {

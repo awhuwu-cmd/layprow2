@@ -236,6 +236,7 @@
         S.pollMs = NX.clamp(res.dev_poll_ms || 1000, 400, 10000);
       }
       if (section === 'seedream' && App.syncSeedreamFromCfg) App.syncSeedreamFromCfg();
+      if (section === 'tiktok') { NX.safe(function () { NX.act('tiktok_account_check', { log: true }); }); App.pollNow && App.pollNow(600); }
       toast('Ajustes de ' + section + ' salvos');
     } catch (e) { toast('Não consegui salvar: ' + (e.message || e)); }
   };

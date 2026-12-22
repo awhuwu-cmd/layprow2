@@ -10,6 +10,7 @@
     catalog: { hosts: {}, models: {} },
     stats: {},
     tiktok: [],
+    tiktokAccount: null,
     seedream: { tasks: [], active: 0, credits: {} },
     youtube: { analyzing: false, analysisError: '', analysis: null, tasks: [] },
     tab: 'home',
@@ -234,6 +235,7 @@
           S.seq = Math.max(S.seq, Number(d.seq) || 0);
         }
         if (d.tiktok) S.tiktok = d.tiktok;
+        if (d.tiktokAccount) S.tiktokAccount = d.tiktokAccount;
         if (d.seedream) S.seedream = d.seedream;
         if (d.youtube) S.youtube = d.youtube;
         if (d.stats) {
@@ -638,6 +640,7 @@
     if (App.renderSettings) App.renderSettings();
     if (App.initSeedream) App.initSeedream();
     if (App.loadPrompts) App.loadPrompts();
+    NX.safe(function () { act('tiktok_account_check', { log: true }); });
     var navs = document.querySelectorAll('#nav button');
     for (var i = 0; i < navs.length; i++) {
       (function (b) {

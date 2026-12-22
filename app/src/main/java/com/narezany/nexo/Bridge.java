@@ -39,6 +39,7 @@ public final class Bridge {
             out.put("seq", LogBus.lastSeq());
             out.put("logs", logs);
             out.put("tiktok", TikTokManager.get().snapshot());
+            out.put("tiktokAccount", TikTokApi.cachedAccountJson());
             out.put("seedream", SeedreamClient.get().snapshot());
             out.put("youtube", YtEngine.get().snapshot());
             out.put("stats", stats());
@@ -113,6 +114,9 @@ public final class Bridge {
             JSONObject patch = new JSONObject(patchJson == null ? "{}" : patchJson);
             Config.update(patch);
             applyConfigSideEffects();
+            if (patch.has("tiktok_cookies_text") || patch.has("tiktok_cookies_path") || patch.has("tiktok_user_agent")) {
+                refreshTikTokAccount();
+            }
             return Config.toJson();
         } catch (Exception e) {
             LogBus.w("Config", "updateConfig: " + Fmt.humanError(e));
@@ -126,6 +130,7 @@ public final class Bridge {
             JSONObject full = new JSONObject(fullJson == null ? "{}" : fullJson);
             Config.replace(full);
             applyConfigSideEffects();
+            refreshTikTokAccount();
             return Config.toJson();
         } catch (Exception e) {
             LogBus.w("Config", "replaceConfig: " + Fmt.humanError(e));
@@ -137,12 +142,20 @@ public final class Bridge {
     public String resetConfig() {
         Config.reset();
         applyConfigSideEffects();
+        refreshTikTokAccount();
         return Config.toJson();
     }
 
     private void applyConfigSideEffects() {
         LogBus.setVerbose(Config.getBool("dev_verbose", true));
         activity.applyKeepAwake();
+    }
+
+    private void refreshTikTokAccount() {
+        try {
+            TikTokApi.invalidateAccount();
+            TikTokApi.refreshAccountAsync(true);
+        } catch (Exception ignored) { }
     }
 
     // ------------------------------------------------------------------ ações
@@ -195,6 +208,11 @@ public final class Bridge {
                 case "tiktok_test":
                     TikTokManager.get().testAccounts();
                     out.put("ok", true);
+                    break;
+                case "tiktok_account_check":
+                    TikTokApi.refreshAccountAsync(p.optBoolean("log", true));
+                    out.put("ok", true);
+                    out.put("account", TikTokApi.cachedAccountJson());
                     break;
                 case "tiktok_history": {
                     JSONArray items = TikTokManager.get().history(p.optString("user", ""), Math.max(1, Math.min(500, p.optInt("limit", 100))));

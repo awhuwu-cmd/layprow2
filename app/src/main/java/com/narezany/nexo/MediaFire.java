@@ -131,7 +131,12 @@ public final class MediaFire {
             JSONObject j;
             try { j = new JSONObject(r.body); } catch (Exception e) { throw new UploadError("MediaFire " + endpoint + ": resposta inválida (HTTP " + r.code + ")"); }
             JSONObject data = j.optJSONObject("response");
-            if (data == null) throw new UploadError("MediaFire " + endpoint + ": resposta sem 'response'");
+            if (data == null) {
+                String msg = j.optString("message", "");
+                String err = j.optString("error", "");
+                String extra = (err.isEmpty() ? "" : " (erro " + err + ")") + (msg.isEmpty() ? "" : " " + Fmt.truncate(msg, 160));
+                throw new UploadError("MediaFire " + endpoint + ": resposta sem 'response' (HTTP " + r.code + extra + ")");
+            }
             if ("yes".equals(data.optString("new_key")) && secret != null) secret = secret * 16807L % 2147483647L;
             // a API pode devolver SessionToken em camelCase em versões antigas
             if (!"Success".equals(data.optString("result"))) {
@@ -228,6 +233,7 @@ public final class MediaFire {
         p.put("folder_key", folder);
         p.put("action_on_duplicate", "keep");
         Map<String, String> h = new LinkedHashMap<>();
+        h.put("Content-Type", mp.contentType());
         h.put("x-filesize", String.valueOf(size));
         h.put("x-filehash", sha256);
         JSONObject data = call("upload/simple", p, mp.body(), h, true);
