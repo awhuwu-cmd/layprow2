@@ -179,12 +179,12 @@ public final class TikTokApi {
                     String k = e.getKey();
                     boolean kHevc = k.contains("hevc");
                     boolean tHevc = token.contains("hevc");
-                    String q = token.replace("h264_", "").replace("hevc_", "");
+                    String qOnly = token.replace("h264_", "").replace("hevc_", "");
                     if (token.startsWith("hevc_") || token.startsWith("h264_")) {
                         if (kHevc != tHevc) continue;
-                        if (k.endsWith(":" + q)) { chosenKey = k; break; }
+                        if (k.endsWith(":" + qOnly)) { chosenKey = k; break; }
                     } else if (token.equals("origin") || token.equals("hd") || token.equals("sd") || token.equals("ld")) {
-                        if (!kHevc && k.endsWith(":" + q)) { chosenKey = k; break; }
+                        if (!kHevc && k.endsWith(":" + qOnly)) { chosenKey = k; break; }
                     } else if (token.equals("hevc")) {
                         if (kHevc) { chosenKey = k; break; }
                     } else if (token.equals("h264")) {

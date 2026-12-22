@@ -174,15 +174,19 @@ public final class Bridge {
                     if (user.isEmpty()) throw new Exception("usuário inválido");
                     LogBus.i("TikTok", "[TESTE] consultando @ " + user + "…");
                     Tasks.launch("TikTok teste @" + user, () -> {
-                        TikTokApi.Live live = TikTokApi.check(user);
-                        if (live.live) {
-                            LogBus.i("TikTok", "[TESTE] @" + user + " está AO VIVO — " + Fmt.truncate(live.title, 80) + " | qualidade escolhida: " + live.selectedQuality);
-                            for (java.util.Map.Entry<String, String> e : live.urls.entrySet()) {
-                                if (e.getKey().contains(":") || e.getKey().split("\\.").length <= 3) LogBus.d("TikTok", "  opção " + e.getKey() + " → " + Fmt.truncate(e.getValue(), 90));
+                        try {
+                            TikTokApi.Live live = TikTokApi.check(user);
+                            if (live.live) {
+                                LogBus.i("TikTok", "[TESTE] @" + user + " está AO VIVO — " + Fmt.truncate(live.title, 80) + " | qualidade escolhida: " + live.selectedQuality);
+                                for (java.util.Map.Entry<String, String> e : live.urls.entrySet()) {
+                                    if (e.getKey().contains(":") || e.getKey().split("\\.").length <= 3) LogBus.d("TikTok", "  opção " + e.getKey() + " → " + Fmt.truncate(e.getValue(), 90));
+                                }
+                                LogBus.i("TikTok", "[TESTE] " + live.urls.size() + " URL(s) de stream encontradas.");
+                            } else {
+                                LogBus.w("TikTok", "[TESTE] @" + user + " não está ao vivo (" + live.reason + (live.detail.isEmpty() ? "" : " — " + live.detail) + ").");
                             }
-                            LogBus.i("TikTok", "[TESTE] " + live.urls.size() + " URL(s) de stream encontradas.");
-                        } else {
-                            LogBus.w("TikTok", "[TESTE] @" + user + " não está ao vivo (" + live.reason + (live.detail.isEmpty() ? "" : " — " + live.detail) + ").");
+                        } catch (Exception e) {
+                            LogBus.e("TikTok", "[TESTE] falha ao consultar @" + user + ": " + Fmt.humanError(e));
                         }
                     });
                     out.put("ok", true);
