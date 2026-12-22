@@ -4,6 +4,8 @@ import android.app.Application;
 import android.os.StrictMode;
 
 public class NexoApp extends Application {
+    public static final String VERSION = "1.0.0";
+    public static final long STARTED_AT = System.currentTimeMillis();
     private static NexoApp INSTANCE;
 
     @Override
@@ -18,6 +20,8 @@ public class NexoApp extends Application {
         LogBus.init(this);
         LogBus.setVerbose(Config.getBool("dev_verbose", true));
         PromptStore.init(this);
+        CloudStore.init();
+        SeedreamClient.get().init(this);
         LogBus.i("NEXO", "App iniciada • armazenamento " + (Storage.hasAllFiles() ? "liberado" : "limitado (modo pasta do app)"));
     }
 

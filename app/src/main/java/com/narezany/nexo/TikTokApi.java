@@ -166,10 +166,10 @@ public final class TikTokApi {
             if (token.isEmpty()) continue;
             if (token.equals("best")) {
                 // melhor H.264 disponível na ordem origin/hd/sd/ld
-                for (String q : new String[]{"origin", "hd", "sd", "ld"}) {
+                for (String lvl : new String[]{"origin", "hd", "sd", "ld"}) {
                     for (Map.Entry<String, String> e : out.urls.entrySet()) {
                         String k = e.getKey();
-                        if (!k.contains("hevc") && k.endsWith(":" + q)) { chosenKey = k; break; }
+                        if (!k.contains("hevc") && k.endsWith(":" + lvl)) { chosenKey = k; break; }
                     }
                     if (chosenKey != null) break;
                 }

@@ -54,7 +54,7 @@ public final class Fmt {
         if (s == null) return "";
         s = s.trim();
         while (s.startsWith("@")) s = s.substring(1);
-        s = s.replaceAll("^https?://(www\\.)?tiktok\\.com/@?", "", "");
+        s = s.replaceAll("^https?://(www\\.)?tiktok\\.com/@?", "");
         s = s.replaceAll("[/?#].*$", "");
         s = s.replaceAll("[^A-Za-z0-9._-]", "");
         return s;
