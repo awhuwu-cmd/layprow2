@@ -54,6 +54,7 @@ public final class TikTokApi {
     private static void parseNetscape(String text, StringBuilder sb) {
         for (String line : text.split("\\r?\\n")) {
             String l = line.trim();
+            if (l.startsWith("#HttpOnly_")) l = l.substring("#HttpOnly_".length());
             if (l.isEmpty() || l.startsWith("#")) continue;
             String[] p = l.split("\t");
             if (p.length != 7) continue;
