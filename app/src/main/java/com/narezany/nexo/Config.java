@@ -187,7 +187,9 @@ public final class Config {
             d.put("tiktok_end_check_delay_seconds", 15);
             d.put("tiktok_upload_attempts", 2);
             d.put("tiktok_mediafire_margin_mb", 20);
-            d.put("tiktok_quality", "h264_origin,h264_hd,h264_sd,h264_ld,best");
+            d.put("tiktok_quality", "h264_origin,h264_uhd_60,h264_uhd,h264_hd_60,h264_hd,h264_sd,h264_ld,h264_ao,best");
+            d.put("tiktok_probesize", "5M");
+            d.put("tiktok_analyzeduration", "5000000");
             d.put("tiktok_cookies_path", "/storage/emulated/0/1/cookies.txt");
             d.put("tiktok_cookies_text", "");
             d.put("tiktok_user_agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36");

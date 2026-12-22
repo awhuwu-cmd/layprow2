@@ -4,7 +4,7 @@
 # O binário resultante é empacotado como app/src/main/jniLibs/arm64-v8a/libffmpeg.so
 set -euo pipefail
 
-FFMPEG_VERSION="${FFMPEG_VERSION:-7.1}"
+FFMPEG_VERSION="${FFMPEG_VERSION:-8.0}"
 ANDROID_API="${ANDROID_API:-26}"
 OUT_DIR="${1:-app/src/main/jniLibs/arm64-v8a}"
 SCRIPT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -70,11 +70,8 @@ cd "ffmpeg-$FFMPEG_VERSION"
   --disable-debug \
   --disable-symver \
   --disable-ffplay \
-  --enable-ffmpeg \
   --disable-ffprobe \
   --disable-avdevice \
-  --enable-avfilter \
-  --disable-postproc \
   --disable-swscale \
   --disable-swresample \
   --disable-network \

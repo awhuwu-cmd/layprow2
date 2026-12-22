@@ -143,7 +143,7 @@ public final class Ffmpeg {
                     }
                 }
             }
-            boolean finished = proc.waitFor(timeoutMs > 0 ? Math.max(1000, timeoutMs) : 10, TimeUnit.MILLISECONDS);
+            boolean finished = proc.waitFor(2000, TimeUnit.MILLISECONDS);
             if (!finished) {
                 res.timedOut = true;
                 proc.destroyForcibly();

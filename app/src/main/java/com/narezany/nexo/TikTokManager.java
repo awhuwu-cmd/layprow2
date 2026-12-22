@@ -546,9 +546,14 @@ public final class TikTokManager {
             List<String> args = new ArrayList<>();
             args.add("-v"); args.add("warning"); args.add("-y");
             args.add("-fflags"); args.add("+genpts");
-            args.add("-probesize"); args.add("20M"); args.add("-analyzeduration"); args.add("20M");
+            String probeSize = Config.getString("tiktok_probesize", "5M").trim();
+            String analyzeDur = Config.getString("tiktok_analyzeduration", "5000000").trim();
+            if (!probeSize.isEmpty()) { args.add("-probesize"); args.add(probeSize); }
+            if (!analyzeDur.isEmpty()) { args.add("-analyzeduration"); args.add(analyzeDur); }
             if (!fmt.isEmpty()) { args.add("-f"); args.add(fmt); }
             args.add("-i"); args.add("pipe:0");
+            // mapeia somente vídeo + áudio (ignora streams de dados/legendas que o mp4 não aceita)
+            args.add("-map"); args.add("0:v:0"); args.add("-map"); args.add("0:a:0?");
             args.add("-c"); args.add("copy");
             args.add("-f"); args.add("segment");
             args.add("-segment_time"); args.add(String.valueOf(Math.max(10, Config.getInt("tiktok_segment_seconds", 90))));
@@ -690,12 +695,33 @@ public final class TikTokManager {
 
     private String lastFfLine(Session s) {
         synchronized (s.ffLog) {
+            String last = null, cause = null;
             for (int i = s.ffLog.size() - 1; i >= 0; i--) {
                 String l = s.ffLog.get(i);
-                if (l != null && !l.trim().isEmpty()) return "ffmpeg: " + Fmt.truncate(l.trim(), 220);
+                if (l == null) continue;
+                l = l.trim();
+                if (l.isEmpty()) continue;
+                if (last == null) { last = l; continue; }
+                if (isGenericFfError(last) && isFfRootCause(l)) { cause = l; break; }
             }
+            if (last == null) return "(sem mensagem de erro nos logs)";
+            if (cause != null) return "ffmpeg: " + Fmt.truncate(cause, 150) + " → " + Fmt.truncate(last, 170);
+            return "ffmpeg: " + Fmt.truncate(last, 220);
         }
-        return "(sem mensagem de erro nos logs)";
+    }
+
+    private static boolean isGenericFfError(String l) {
+        String s = l.toLowerCase();
+        return s.contains("could not write header") || s.contains("error initializing output stream") || s.contains("conversion failed");
+    }
+
+    private static boolean isFfRootCause(String l) {
+        String s = l.toLowerCase();
+        if (s.contains("estimating the duration") || s.contains("codec frame size is not set")) return false;
+        return s.contains("dimensions not set") || s.contains("could not find tag") || s.contains("unknown codec")
+                || s.contains("codec not currently supported") || s.contains("not supported") || s.contains("unsupported")
+                || s.contains("could not find codec parameters") || s.contains("error") || s.contains("invalid")
+                || s.contains("no such file") || s.contains("permission denied") || s.contains("failed");
     }
 
     private void dumpFfLog(Session s) {
@@ -799,7 +825,7 @@ public final class TikTokManager {
         double dur = mi.durationMs / 1000.0;
         if (dur <= 0) { out.add(path); return out; }
         int partSeconds = Math.max(15, (int) (dur * ((double) maxBytes / (double) size) * 0.92));
-        Ffmpeg.Result r = Ffmpeg.run(new String[]{"-v", "error", "-y", "-i", path.getAbsolutePath(), "-c", "copy",
+        Ffmpeg.Result r = Ffmpeg.run(new String[]{"-v", "error", "-y", "-i", path.getAbsolutePath(), "-map", "0:v:0", "-map", "0:a:0?", "-c", "copy",
                 "-f", "segment", "-segment_time", String.valueOf(partSeconds), "-segment_format", "mp4",
                 "-segment_format_options", "movflags=+frag_keyframe+empty_moov+default_base_moof",
                 "-reset_timestamps", "1", pattern}, 15 * 60 * 1000L, null);

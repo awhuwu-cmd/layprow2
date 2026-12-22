@@ -37,7 +37,9 @@
         f('tiktok_expire_old_cache', 'Expirar cache antigo', 'bool', 'Remove registros/arquivos temporários antigos de upload quando possível.')
       ]},
       { t: 'Gravação e qualidade', fields: [
-        f('tiktok_quality', 'Preferência de qualidade', 'text', 'Ordem separada por vírgula: h264_origin, h264_hd, h264_sd, h264_ld, best. O NEXO tenta na ordem até achar um stream disponível.'),
+        f('tiktok_quality', 'Preferência de qualidade', 'text', 'Ordem separada por vírgula: h264_origin, h264_hd, h264_sd, h264_ld, best. Use h264_/h265_ (ou hevc_) com a qualidade. best escolhe o melhor H.264 disponível.'),
+        f('tiktok_probesize', 'Probesize do FFmpeg (FLV)', 'text', 'Quanto o FFmpeg analisa do início do stream antes de abrir o primeiro segmento (ex.: 5M). Menor inicia mais rápido.'),
+        f('tiktok_analyzeduration', 'Analyzeduration do FFmpeg (µs)', 'text', 'Tempo máximo de mídia analisado antes de iniciar a gravação, em microssegundos (5000000 = 5s).'),
         f('tiktok_segment_seconds', 'Duração de cada segmento (s)', 'number', 'Tamanho de cada pedaço de vídeo gravado antes de começar o upload.'),
         f('tiktok_max_part_mb', 'Tamanho máximo por parte (MB)', 'number', 'Segmentos maiores que isso são refatiados com FFmpeg em partes menores para caber no upload.'),
         f('tiktok_download_workers', 'Downloads simultâneos ao baixar enviados', 'number', 'Quantos arquivos baixar em paralelo no botão “Baixar enviados”.')
