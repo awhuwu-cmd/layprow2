@@ -71,7 +71,7 @@ cd "ffmpeg-$FFMPEG_VERSION"
   --enable-ffmpeg \
   --disable-ffprobe \
   --disable-avdevice \
-  --disable-avfilter \
+  --enable-avfilter \
   --disable-postproc \
   --disable-swscale \
   --disable-swresample \
