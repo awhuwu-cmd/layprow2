@@ -254,12 +254,16 @@ public final class MediaFire {
                     try { if (Long.parseLong(sz) != size) throw new UploadError("tamanho no MediaFire não bate (" + sz + " != " + size + ")"); }
                     catch (NumberFormatException ignored) { }
                 }
-                JSONObject out = new JSONObject();
-                out.put("provider", "mediafire");
-                out.put("account", email);
-                out.put("id", info.optString("quickkey"));
-                out.put("link", host + "/file/" + info.optString("quickkey"));
-                return out;
+                try {
+                    JSONObject out = new JSONObject();
+                    out.put("provider", "mediafire");
+                    out.put("account", email);
+                    out.put("id", info.optString("quickkey"));
+                    out.put("link", host + "/file/" + info.optString("quickkey"));
+                    return out;
+                } catch (Exception e) {
+                    throw new UploadError("MediaFire: falha ao montar resposta: " + Fmt.humanError(e));
+                }
             }
             try { Thread.sleep(3000); } catch (InterruptedException ie) { Thread.currentThread().interrupt(); throw new UploadError("MediaFire: upload interrompido"); }
         }
