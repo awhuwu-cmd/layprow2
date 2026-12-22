@@ -7,6 +7,8 @@ set -euo pipefail
 FFMPEG_VERSION="${FFMPEG_VERSION:-7.1}"
 ANDROID_API="${ANDROID_API:-26}"
 OUT_DIR="${1:-app/src/main/jniLibs/arm64-v8a}"
+SCRIPT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(cd -P "$SCRIPT_DIR/.." && pwd)"
 WORK="${RUNNER_TEMP:-/tmp}/nexo-ffmpeg-build"
 
 NDK="${ANDROID_NDK_HOME:-${ANDROID_NDK_LATEST_HOME:-}}"
@@ -91,14 +93,11 @@ make -j"$(nproc)" ffmpeg
 ls -la ffmpeg
 "$STRIP" -g0 ffmpeg 2>/dev/null || true
 
-ROOT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-if [ ! -d "$ROOT_DIR/$OUT_DIR" ] && [ -d "$ROOT_DIR/app" ]; then
-  mkdir -p "$ROOT_DIR/$OUT_DIR"
-  DEST="$ROOT_DIR/$OUT_DIR/libffmpeg.so"
-else
-  mkdir -p "$OUT_DIR"
-  DEST="$OUT_DIR/libffmpeg.so"
-fi
+case "$OUT_DIR" in
+  /*) DEST="$OUT_DIR/libffmpeg.so" ;;
+  *) DEST="$PROJECT_DIR/$OUT_DIR/libffmpeg.so" ;;
+esac
+mkdir -p "$(dirname "$DEST")"
 cp ffmpeg "$DEST"
 chmod 644 "$DEST"
 echo "FFmpeg pronto: $DEST ($(stat -c%s "$DEST") bytes)"
